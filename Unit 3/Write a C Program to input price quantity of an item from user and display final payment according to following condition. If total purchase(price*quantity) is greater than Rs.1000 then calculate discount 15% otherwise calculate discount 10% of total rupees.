@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <conio.h>
+
+int main()
+{
+    float price, quantity, total, discount, payment;
+
+    printf("Enter price of item: ");
+    scanf("%f", &price);
+
+    printf("Enter quantity: ");
+    scanf("%f", &quantity);
+
+    total = price * quantity;
+
+    if(total > 1000)
+    {
+        discount = total * 15 / 100;
+    }
+    else
+    {
+        discount = total * 10 / 100;
+    }
+
+    payment = total - discount;
+
+    printf("\nTotal Purchase = %.2f", total);
+    printf("\nDiscount = %.2f", discount);
+    printf("\nFinal Payment = %.2f", payment);
+
+    getch();
+}
