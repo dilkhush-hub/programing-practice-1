@@ -1,0 +1,51 @@
+#include<stdio.h>
+#include<conio.h>
+
+void main()
+{
+    int roll, m1, m2, m3, m4, m5, total;
+    float per;
+    clrscr();
+
+    printf("Enter Roll Number: ");
+    scanf("%d", &roll);
+
+    printf("Enter marks of 5 subjects: ");
+    scanf("%d %d %d %d %d", &m1, &m2, &m3, &m4, &m5);
+
+    total = m1 + m2 + m3 + m4 + m5;
+    per = total / 5.0;
+
+    printf("\nRoll Number = %d", roll);
+    printf("\nTotal Marks = %d", total);
+    printf("\nPercentage = %.2f", per);
+
+    if(m1 >= 33 && m2 >= 33 && m3 >= 33 && m4 >= 33 && m5 >= 33)
+    {
+        printf("\nResult = Pass");
+
+        if(per >= 80)
+        {
+            printf("\nGrade = A");
+        }
+        else if(per >= 60)
+        {
+            printf("\nGrade = B");
+        }
+        else if(per >= 45)
+        {
+            printf("\nGrade = C");
+        }
+        else
+        {
+            printf("\nGrade = D");
+        }
+    }
+    else
+    {
+        printf("\nResult = Fail");
+        printf("\nGrade = F");
+    }
+
+    getch();
+}
