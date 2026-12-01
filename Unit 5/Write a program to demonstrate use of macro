@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <conio.h>
+
+#define PI 3.14
+#define SQUARE(x) (x * x)
+
+void main()
+{
+    int n;
+    float r;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    printf("Square = %d\n", SQUARE(n));
+
+    printf("Enter radius: ");
+    scanf("%f", &r);
+
+    printf("Area of Circle = %.2f", PI * r * r);
+
+    getch();
+}
