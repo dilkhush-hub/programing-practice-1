@@ -1,0 +1,225 @@
+#include <stdio.h>
+#include <conio.h>
+
+#define MAX 50
+
+/* Structure to store employee details */
+struct Employee
+{
+    int id;
+    char name[30];
+    char designation[30];
+    float basic;
+    float allowance;
+    float gross;
+    float deduction;
+    float net;
+};
+
+/* Function declarations */
+void addEmployees(struct Employee e[], int *n);
+void displayEmployees(struct Employee e[], int n);
+void searchEmployee(struct Employee e[], int n);
+void salaryAnalysis(struct Employee e[], int n);
+
+/* Main function */
+void main()
+{
+    struct Employee e[MAX];
+    int n = 0, choice;
+
+    clrscr();
+
+    do
+    {
+        printf("\n===== EMPLOYEE PAYROLL SYSTEM =====");
+        printf("\n1. Add Employees");
+        printf("\n2. Display Salary Details");
+        printf("\n3. Search Employee");
+        printf("\n4. Salary Analysis");
+        printf("\n5. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                addEmployees(e, &n);
+                break;
+
+            case 2:
+                displayEmployees(e, n);
+                break;
+
+            case 3:
+                searchEmployee(e, n);
+                break;
+
+            case 4:
+                salaryAnalysis(e, n);
+                break;
+
+            case 5:
+                printf("\nProgram Exited Successfully!");
+                break;
+
+            default:
+                printf("\nInvalid Choice!");
+        }
+
+    } while(choice != 5);
+
+    getch();
+}
+
+/* Function to add employee records */
+void addEmployees(struct Employee e[], int *n)
+{
+    int i, count;
+
+    printf("\nEnter number of employees: ");
+    scanf("%d", &count);
+
+    if(count <= 0 || *n + count > MAX)
+    {
+        printf("\nInvalid employee count!");
+        return;
+    }
+
+    for(i = *n; i < *n + count; i++)
+    {
+        printf("\nEnter Employee ID: ");
+        scanf("%d", &e[i].id);
+
+        printf("Enter Employee Name: ");
+        scanf("%s", e[i].name);
+
+        printf("Enter Designation: ");
+        scanf("%s", e[i].designation);
+
+        printf("Enter Basic Salary: ");
+        scanf("%f", &e[i].basic);
+
+        /* Calculate allowance */
+        e[i].allowance = e[i].basic * 0.30;
+
+        /* Calculate gross salary */
+        e[i].gross = e[i].basic + e[i].allowance;
+
+        /* Calculate deduction */
+        e[i].deduction = e[i].gross * 0.05;
+
+        /* Calculate net salary */
+        e[i].net = e[i].gross - e[i].deduction;
+    }
+
+    *n = *n + count;
+
+    printf("\nEmployee Records Added Successfully!");
+}
+
+/* Function to display employee salary details */
+void displayEmployees(struct Employee e[], int n)
+{
+    int i;
+
+    if(n == 0)
+    {
+        printf("\nNo Employee Records Found!");
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\n\n--- Employee Salary Details ---");
+        printf("\nEmployee ID: %d", e[i].id);
+        printf("\nName: %s", e[i].name);
+        printf("\nDesignation: %s", e[i].designation);
+        printf("\nBasic Salary: %.2f", e[i].basic);
+        printf("\nAllowance: %.2f", e[i].allowance);
+        printf("\nGross Salary: %.2f", e[i].gross);
+        printf("\nDeduction: %.2f", e[i].deduction);
+        printf("\nNet Salary: %.2f", e[i].net);
+    }
+}
+
+/* Function to search employee by ID */
+void searchEmployee(struct Employee e[], int n)
+{
+    int id, i, found = 0;
+
+    printf("\nEnter Employee ID to Search: ");
+    scanf("%d", &id);
+
+    for(i = 0; i < n; i++)
+    {
+        if(e[i].id == id)
+        {
+            printf("\nEmployee Found!");
+            printf("\nName: %s", e[i].name);
+            printf("\nDesignation: %s", e[i].designation);
+            printf("\nBasic Salary: %.2f", e[i].basic);
+            printf("\nAllowance: %.2f", e[i].allowance);
+            printf("\nGross Salary: %.2f", e[i].gross);
+            printf("\nDeduction: %.2f", e[i].deduction);
+            printf("\nNet Salary: %.2f", e[i].net);
+
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+        printf("\nEmployee Not Found!");
+}
+
+/* Function to analyze employee salaries */
+void salaryAnalysis(struct Employee e[], int n)
+{
+    int i, high = 0, low = 0;
+    float sum = 0, average, limit;
+
+    if(n == 0)
+    {
+        printf("\nNo Employee Records Found!");
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        sum = sum + e[i].net;
+
+        if(e[i].net > e[high].net)
+            high = i;
+
+        if(e[i].net < e[low].net)
+            low = i;
+    }
+
+    average = sum / n;
+
+    printf("\n===== SALARY ANALYSIS =====");
+    printf("\nAverage Net Salary: %.2f", average);
+
+    printf("\n\nHighest Salary Employee: %s", e[high].name);
+    printf("\nNet Salary: %.2f", e[high].net);
+
+    printf("\n\nLowest Salary Employee: %s", e[low].name);
+    printf("\nNet Salary: %.2f", e[low].net);
+
+    /* Identify employees above a salary limit */
+    printf("\n\nEnter Salary Limit: ");
+    scanf("%f", &limit);
+
+    printf("\nEmployees Earning Above %.2f:", limit);
+
+    for(i = 0; i < n; i++)
+    {
+        if(e[i].net > limit)
+        {
+            printf("\nID: %d | Name: %s | Net Salary: %.2f",
+                   e[i].id, e[i].name, e[i].net);
+        }
+    }
+}
