@@ -1,0 +1,374 @@
+#include <stdio.h>
+#include <conio.h>
+
+#define MAX 50
+
+/* Structure to store book information */
+struct Book
+{
+    int id;
+    char title[30];
+    char author[30];
+    char category[20];
+    float price;
+    int issued;
+};
+
+/* Function declarations */
+void addBooks(struct Book b[], int *n);
+void displayBooks(struct Book b[], int n);
+void searchBooks(struct Book b[], int n);
+void issueBook(struct Book b[], int n);
+void returnBook(struct Book b[], int n);
+void availableBooks(struct Book b[], int n);
+void issuedBooks(struct Book b[], int n);
+
+/* Main function */
+void main()
+{
+    struct Book b[MAX];
+    int n = 0, choice;
+
+    clrscr();
+
+    do
+    {
+        printf("\n===== LIBRARY MANAGEMENT SYSTEM =====");
+        printf("\n1. Add Books");
+        printf("\n2. Display All Books");
+        printf("\n3. Search Book");
+        printf("\n4. Issue Book");
+        printf("\n5. Return Book");
+        printf("\n6. Display Available Books");
+        printf("\n7. Display Issued Books");
+        printf("\n8. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                addBooks(b, &n);
+                break;
+
+            case 2:
+                displayBooks(b, n);
+                break;
+
+            case 3:
+                searchBooks(b, n);
+                break;
+
+            case 4:
+                issueBook(b, n);
+                break;
+
+            case 5:
+                returnBook(b, n);
+                break;
+
+            case 6:
+                availableBooks(b, n);
+                break;
+
+            case 7:
+                issuedBooks(b, n);
+                break;
+
+            case 8:
+                printf("\nProgram Exited Successfully!");
+                break;
+
+            default:
+                printf("\nInvalid Choice!");
+        }
+
+    } while(choice != 8);
+
+    getch();
+}
+
+/* Function to add books */
+void addBooks(struct Book b[], int *n)
+{
+    int i, count;
+
+    printf("\nEnter number of books to add: ");
+    scanf("%d", &count);
+
+    if(count <= 0 || *n + count > MAX)
+    {
+        printf("\nInvalid book count!");
+        return;
+    }
+
+    for(i = *n; i < *n + count; i++)
+    {
+        printf("\nEnter Book ID: ");
+        scanf("%d", &b[i].id);
+
+        printf("Enter Book Title: ");
+        scanf("%s", b[i].title);
+
+        printf("Enter Author Name: ");
+        scanf("%s", b[i].author);
+
+        printf("Enter Category: ");
+        scanf("%s", b[i].category);
+
+        printf("Enter Book Price: ");
+        scanf("%f", &b[i].price);
+
+        /* Book is available initially */
+        b[i].issued = 0;
+    }
+
+    *n = *n + count;
+
+    printf("\nBooks Added Successfully!");
+}
+
+/* Function to display all books */
+void displayBooks(struct Book b[], int n)
+{
+    int i;
+
+    if(n == 0)
+    {
+        printf("\nNo Books Available!");
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\n\n--- Book Details ---");
+        printf("\nBook ID: %d", b[i].id);
+        printf("\nTitle: %s", b[i].title);
+        printf("\nAuthor: %s", b[i].author);
+        printf("\nCategory: %s", b[i].category);
+        printf("\nPrice: %.2f", b[i].price);
+
+        if(b[i].issued == 1)
+            printf("\nStatus: Issued");
+        else
+            printf("\nStatus: Available");
+    }
+}
+
+/* Function to search books */
+void searchBooks(struct Book b[], int n)
+{
+    int choice, id, i, found = 0;
+    char title[30], author[30];
+
+    if(n == 0)
+    {
+        printf("\nNo Books Available!");
+        return;
+    }
+
+    printf("\n1. Search by ID");
+    printf("\n2. Search by Title");
+    printf("\n3. Search by Author");
+    printf("\nEnter search choice: ");
+    scanf("%d", &choice);
+
+    switch(choice)
+    {
+        case 1:
+            printf("\nEnter Book ID: ");
+            scanf("%d", &id);
+
+            for(i = 0; i < n; i++)
+            {
+                if(b[i].id == id)
+                {
+                    printf("\nBook Found!");
+                    printf("\nTitle: %s", b[i].title);
+                    printf("\nAuthor: %s", b[i].author);
+                    printf("\nCategory: %s", b[i].category);
+                    printf("\nPrice: %.2f", b[i].price);
+
+                    if(b[i].issued == 1)
+                        printf("\nStatus: Issued");
+                    else
+                        printf("\nStatus: Available");
+
+                    found = 1;
+                    break;
+                }
+            }
+            break;
+
+        case 2:
+            printf("\nEnter Book Title: ");
+            scanf("%s", title);
+
+            for(i = 0; i < n; i++)
+            {
+                if(strcmp(b[i].title, title) == 0)
+                {
+                    printf("\nBook Found!");
+                    printf("\nBook ID: %d", b[i].id);
+                    printf("\nAuthor: %s", b[i].author);
+                    printf("\nCategory: %s", b[i].category);
+                    printf("\nPrice: %.2f", b[i].price);
+
+                    if(b[i].issued == 1)
+                        printf("\nStatus: Issued");
+                    else
+                        printf("\nStatus: Available");
+
+                    found = 1;
+                    break;
+                }
+            }
+            break;
+
+        case 3:
+            printf("\nEnter Author Name: ");
+            scanf("%s", author);
+
+            for(i = 0; i < n; i++)
+            {
+                if(strcmp(b[i].author, author) == 0)
+                {
+                    printf("\nBook Found!");
+                    printf("\nBook ID: %d", b[i].id);
+                    printf("\nTitle: %s", b[i].title);
+                    printf("\nCategory: %s", b[i].category);
+                    printf("\nPrice: %.2f", b[i].price);
+
+                    if(b[i].issued == 1)
+                        printf("\nStatus: Issued");
+                    else
+                        printf("\nStatus: Available");
+
+                    found = 1;
+                }
+            }
+            break;
+
+        default:
+            printf("\nInvalid Search Choice!");
+            return;
+    }
+
+    if(found == 0)
+        printf("\nBook Not Found!");
+}
+
+/* Function to issue a book */
+void issueBook(struct Book b[], int n)
+{
+    int id, i, found = 0;
+
+    printf("\nEnter Book ID to Issue: ");
+    scanf("%d", &id);
+
+    for(i = 0; i < n; i++)
+    {
+        if(b[i].id == id)
+        {
+            found = 1;
+
+            if(b[i].issued == 0)
+            {
+                b[i].issued = 1;
+                printf("\nBook Issued Successfully!");
+            }
+            else
+            {
+                printf("\nBook is Already Issued!");
+            }
+
+            break;
+        }
+    }
+
+    if(found == 0)
+        printf("\nBook Not Found!");
+}
+
+/* Function to return a book */
+void returnBook(struct Book b[], int n)
+{
+    int id, i, found = 0;
+
+    printf("\nEnter Book ID to Return: ");
+    scanf("%d", &id);
+
+    for(i = 0; i < n; i++)
+    {
+        if(b[i].id == id)
+        {
+            found = 1;
+
+            if(b[i].issued == 1)
+            {
+                b[i].issued = 0;
+                printf("\nBook Returned Successfully!");
+            }
+            else
+            {
+                printf("\nBook is Already Available!");
+            }
+
+            break;
+        }
+    }
+
+    if(found == 0)
+        printf("\nBook Not Found!");
+}
+
+/* Function to display available books */
+void availableBooks(struct Book b[], int n)
+{
+    int i, found = 0;
+
+    printf("\n===== AVAILABLE BOOKS =====");
+
+    for(i = 0; i < n; i++)
+    {
+        if(b[i].issued == 0)
+        {
+            printf("\n\nBook ID: %d", b[i].id);
+            printf("\nTitle: %s", b[i].title);
+            printf("\nAuthor: %s", b[i].author);
+            printf("\nCategory: %s", b[i].category);
+            printf("\nPrice: %.2f", b[i].price);
+
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+        printf("\nNo Available Books!");
+}
+
+/* Function to display issued books */
+void issuedBooks(struct Book b[], int n)
+{
+    int i, found = 0;
+
+    printf("\n===== ISSUED BOOKS =====");
+
+    for(i = 0; i < n; i++)
+    {
+        if(b[i].issued == 1)
+        {
+            printf("\n\nBook ID: %d", b[i].id);
+            printf("\nTitle: %s", b[i].title);
+            printf("\nAuthor: %s", b[i].author);
+            printf("\nCategory: %s", b[i].category);
+            printf("\nPrice: %.2f", b[i].price);
+
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+        printf("\nNo Issued Books!");
+}
