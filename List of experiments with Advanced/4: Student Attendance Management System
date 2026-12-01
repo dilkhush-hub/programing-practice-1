@@ -1,0 +1,251 @@
+#include <stdio.h>
+#include <conio.h>
+
+#define MAX 50
+
+/* Structure to store student attendance */
+struct Student
+{
+    int roll;
+    char name[30];
+    int present;
+    int totalDays;
+    float percentage;
+};
+
+/* Function declarations */
+void addStudents(struct Student s[], int *n);
+void displayStudents(struct Student s[], int n);
+void belowAttendance(struct Student s[], int n);
+void searchStudent(struct Student s[], int n);
+void attendanceSummary(struct Student s[], int n);
+
+/* Main function */
+void main()
+{
+    struct Student s[MAX];
+    int n = 0, choice;
+
+    clrscr();
+
+    do
+    {
+        printf("\n===== STUDENT ATTENDANCE SYSTEM =====");
+        printf("\n1. Add Student Attendance");
+        printf("\n2. Display Attendance");
+        printf("\n3. Search Student");
+        printf("\n4. Students Below 75%%");
+        printf("\n5. Attendance Summary");
+        printf("\n6. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                addStudents(s, &n);
+                break;
+
+            case 2:
+                displayStudents(s, n);
+                break;
+
+            case 3:
+                searchStudent(s, n);
+                break;
+
+            case 4:
+                belowAttendance(s, n);
+                break;
+
+            case 5:
+                attendanceSummary(s, n);
+                break;
+
+            case 6:
+                printf("\nProgram Exited Successfully!");
+                break;
+
+            default:
+                printf("\nInvalid Choice!");
+        }
+
+    } while(choice != 6);
+
+    getch();
+}
+
+/* Function to add attendance records */
+void addStudents(struct Student s[], int *n)
+{
+    int i, count;
+
+    printf("\nEnter number of students: ");
+    scanf("%d", &count);
+
+    if(count <= 0 || *n + count > MAX)
+    {
+        printf("\nInvalid student count!");
+        return;
+    }
+
+    for(i = *n; i < *n + count; i++)
+    {
+        printf("\nEnter Roll Number: ");
+        scanf("%d", &s[i].roll);
+
+        printf("Enter Name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter Total Working Days: ");
+        scanf("%d", &s[i].totalDays);
+
+        printf("Enter Present Days: ");
+        scanf("%d", &s[i].present);
+
+        /* Validate attendance days */
+        if(s[i].totalDays <= 0 ||
+           s[i].present < 0 ||
+           s[i].present > s[i].totalDays)
+        {
+            printf("\nInvalid Attendance Data!");
+            return;
+        }
+
+        /* Calculate attendance percentage */
+        s[i].percentage =
+            (s[i].present * 100.0) / s[i].totalDays;
+    }
+
+    *n = *n + count;
+
+    printf("\nAttendance Added Successfully!");
+}
+
+/* Function to display attendance records */
+void displayStudents(struct Student s[], int n)
+{
+    int i;
+
+    if(n == 0)
+    {
+        printf("\nNo Records Found!");
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\n\n--- Student Attendance ---");
+        printf("\nRoll Number: %d", s[i].roll);
+        printf("\nName: %s", s[i].name);
+        printf("\nPresent Days: %d", s[i].present);
+        printf("\nTotal Working Days: %d", s[i].totalDays);
+        printf("\nAttendance: %.2f%%", s[i].percentage);
+
+        /* Check eligibility */
+        if(s[i].percentage >= 75)
+            printf("\nStatus: Eligible");
+        else
+            printf("\nStatus: Not Eligible");
+    }
+}
+
+/* Function to display students below 75% */
+void belowAttendance(struct Student s[], int n)
+{
+    int i, found = 0;
+
+    printf("\n===== STUDENTS BELOW 75%% =====");
+
+    for(i = 0; i < n; i++)
+    {
+        if(s[i].percentage < 75)
+        {
+            printf("\n\nRoll Number: %d", s[i].roll);
+            printf("\nName: %s", s[i].name);
+            printf("\nAttendance: %.2f%%", s[i].percentage);
+
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+        printf("\nNo Students Below 75%%!");
+}
+
+/* Function to search student by roll number */
+void searchStudent(struct Student s[], int n)
+{
+    int roll, i, found = 0;
+
+    printf("\nEnter Roll Number to Search: ");
+    scanf("%d", &roll);
+
+    for(i = 0; i < n; i++)
+    {
+        if(s[i].roll == roll)
+        {
+            printf("\nStudent Found!");
+            printf("\nName: %s", s[i].name);
+            printf("\nPresent Days: %d", s[i].present);
+            printf("\nTotal Days: %d", s[i].totalDays);
+            printf("\nAttendance: %.2f%%", s[i].percentage);
+
+            if(s[i].percentage >= 75)
+                printf("\nStatus: Eligible");
+            else
+                printf("\nStatus: Not Eligible");
+
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+        printf("\nStudent Not Found!");
+}
+
+/* Function to generate attendance summary */
+void attendanceSummary(struct Student s[], int n)
+{
+    int i, eligible = 0, notEligible = 0;
+    int high = 0, low = 0;
+    float sum = 0, average;
+
+    if(n == 0)
+    {
+        printf("\nNo Records Found!");
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        sum = sum + s[i].percentage;
+
+        if(s[i].percentage >= 75)
+            eligible++;
+        else
+            notEligible++;
+
+        if(s[i].percentage > s[high].percentage)
+            high = i;
+
+        if(s[i].percentage < s[low].percentage)
+            low = i;
+    }
+
+    /* Calculate class average attendance */
+    average = sum / n;
+
+    printf("\n===== ATTENDANCE SUMMARY =====");
+    printf("\nClass Average Attendance: %.2f%%", average);
+    printf("\nEligible Students: %d", eligible);
+    printf("\nNot Eligible Students: %d", notEligible);
+
+    printf("\n\nMaximum Attendance: %s", s[high].name);
+    printf("\nPercentage: %.2f%%", s[high].percentage);
+
+    printf("\n\nMinimum Attendance: %s", s[low].name);
+    printf("\nPercentage: %.2f%%", s[low].percentage);
+}
