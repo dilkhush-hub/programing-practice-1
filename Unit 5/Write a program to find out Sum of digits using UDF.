@@ -1,0 +1,33 @@
+
+#include <stdio.h>
+#include <conio.h>
+
+int sumdigits(int n);
+
+void main()
+{
+    int n, sum;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    sum = sumdigits(n);
+
+    printf("Sum of digits = %d", sum);
+
+    getch();
+}
+
+int sumdigits(int n)
+{
+    int rem, sum = 0;
+
+    while(n > 0)
+    {
+        rem = n % 10;
+        sum = sum + rem;
+        n = n / 10;
+    }
+
+    return sum;
+}
